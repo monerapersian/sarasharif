@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>@yield('title', 'سارا شریف')</title>
+        <link rel="icon" type="image/webp" href="{{ asset('img/sara-logo.png') }}">
 
         <!-- Fonts & Styles -->
         <link href="{{ asset('css/style.css') }}" rel="stylesheet">

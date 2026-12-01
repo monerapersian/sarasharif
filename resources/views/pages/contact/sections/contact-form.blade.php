@@ -1,282 +1,289 @@
 <!-- Contact -->
-	<section class="py-20 bg-slate-50">
+<section class="py-20 bg-slate-50">
 
-	    <div class="container mx-auto px-6">
+    <div class="container mx-auto px-6">
 
-	        <!-- Title -->
+        <!-- Title -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
 
-	        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="inline-flex items-center gap-2 text-[#a67c52] font-semibold">
+                <span class="w-2 h-2 rounded-full bg-[#a67c52]"></span>
+                ارتباط با سارا شریف
+            </span>
 
-	            <span class="inline-flex items-center gap-2 text-[#a67c52] font-semibold">
+            <h2 class="mt-4 text-3xl lg:text-5xl font-black text-[#0f4c3a]">
+                همیشه آماده پاسخگویی هستم
+            </h2>
 
-	                <span class="w-2 h-2 rounded-full bg-[#a67c52]"></span>
+            <p class="mt-6 text-slate-600 leading-9">
+                از طریق فرم زیر یا اطلاعات تماس، سوالات و درخواست‌های خود را
+                ارسال کنید.
+            </p>
 
-	                ارتباط با سارا شریف
+        </div>
 
-	            </span>
+        <div class="grid lg:grid-cols-12 gap-10">
 
-	            <h2 class="mt-4 text-3xl lg:text-5xl font-black text-[#0f4c3a]">
+            <!-- Contact Info -->
+            <aside class="lg:col-span-4 space-y-5">
 
-	                همیشه آماده پاسخگویی هستم
+                <!-- Phone -->
+                <div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200 hover:shadow-xl transition">
 
-	            </h2>
+                    <div class="flex items-start gap-4">
 
-	            <p class="mt-6 text-slate-600 leading-9">
+                        <div class="w-14 h-14 rounded-2xl bg-[#0f4c3a]/10 flex items-center justify-center">
+                            <i data-lucide="phone" class="w-7 h-7 text-[#a67c52]"></i>
+                        </div>
 
-	                از طریق فرم زیر یا اطلاعات تماس، سوالات و درخواست‌های خود را
-	                ارسال کنید.
+                        <div>
+                            <h3 class="font-bold text-[#0f4c3a]">
+                                شماره تماس
+                            </h3>
 
-	            </p>
+                            <p class="mt-2 text-slate-600">
+                                {{ $sara->phone }}
+                            </p>
+                        </div>
 
-	        </div>
+                    </div>
 
-	        <div class="grid lg:grid-cols-12 gap-10">
+                </div>
 
-	            <!-- ========================= -->
-	            <!-- Contact Info -->
-	            <!-- ========================= -->
+                <!-- Email -->
+                <div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200 hover:shadow-xl transition">
+                    {{ $sara->email }}
+                </div>
 
-	            <aside class="lg:col-span-4 space-y-5">
+                <!-- Website -->
+                <div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200 hover:shadow-xl transition">
+                    www.sarasharif.ir
+                </div>
 
-	                <!-- Phone -->
+                <!-- Working Hours -->
+                <div class="rounded-3xl bg-[#0f4c3a] text-white p-6">
 
-	                <div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200 hover:shadow-xl transition">
+                    <h3 class="font-bold">
+                        ساعات پاسخگویی
+                    </h3>
 
-	                    <div class="flex items-start gap-4">
+                    <p class="mt-4 leading-8 text-white/80">
+                        شنبه تا چهارشنبه
+                        ۹ الی ۱۷
+                    </p>
 
-	                        <div class="w-14 h-14 rounded-2xl bg-[#0f4c3a]/10 flex items-center justify-center">
+                </div>
 
-	                            <i data-lucide="phone" class="w-7 h-7 text-[#a67c52]"></i>
+            </aside>
 
-	                        </div>
+            <!-- Contact Form -->
+            <div class="lg:col-span-8">
 
-	                        <div>
+                <div class="rounded-[36px] bg-white border border-slate-200 shadow-xl p-8 lg:p-10">
 
-	                            <h3 class="font-bold text-[#0f4c3a]">
+                    @if(session('success'))
+                        <div class="mb-6 rounded-2xl bg-green-100 text-green-700 px-5 py-4">
+                            {{ session('success') }}
+                        </div>
+                    @endif
 
-	                                شماره تماس
+                    <form action="{{ route('contact.store') }}" method="POST">
 
-	                            </h3>
+                        @csrf
 
-	                            <p class="mt-2 text-slate-600">
+                        <div class="grid md:grid-cols-2 gap-6">
 
-	                                {{ $sara->phone }}
+                            <!-- Name -->
+                            <div class="ss-field">
 
-	                            </p>
+                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
+                                    <i data-lucide="user"></i>
+                                    نام و نام خانوادگی
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    value="{{ old('name') }}"
+                                    class="ss-input"
+                                    placeholder="نام خود را وارد کنید">
 
-	                        </div>
+                                @error('name')
+                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                                @enderror
 
-	                    </div>
+                            </div>
 
-	                </div>
+                            <!-- Mobile -->
+                            <div class="ss-field">
+
+                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
+                                    <i data-lucide="smartphone"></i>
+                                    شماره موبایل
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="phone"
+                                    value="{{ old('phone') }}"
+                                    class="ss-input"
+                                    placeholder="شماره تماس خود را وارد کنید">
+
+                                @error('phone')
+                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                                @enderror
 
-	                <!-- Email -->
+                            </div>
 
-	                <div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200 hover:shadow-xl transition">
+                            <!-- Email -->
+                            <div class="ss-field">
 
-	                    {{ $sara->email }}
+                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
+                                    <i data-lucide="at-sign"></i>
+                                    ایمیل
+                                </label>
 
-	                </div>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value="{{ old('email') }}"
+                                    class="ss-input"
+                                    placeholder="ایمیل خود را وارد کنید">
+
+                                @error('email')
+                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                                @enderror
 
-	                <!-- Website -->
+                            </div>
 
-	                <div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200 hover:shadow-xl transition">
+                            <!-- Subject -->
+                            <div class="ss-field">
 
-	                    www.sarasharif.ir
+                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
+                                    <i data-lucide="file-type"></i>
+                                    موضوع
+                                </label>
 
-	                </div>
+                                <input
+                                    type="text"
+                                    name="subject"
+                                    value="{{ old('subject') }}"
+                                    class="ss-input"
+                                    placeholder="موضوع پیام را وارد کنید">
 
-	                <!-- Working Hours -->
+                                @error('subject')
+                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                                @enderror
 
-	                <div class="rounded-3xl bg-[#0f4c3a] text-white p-6">
+                            </div>
 
-	                    <h3 class="font-bold">
+                        </div>
 
-	                        ساعات پاسخگویی
+                        <!-- Message -->
+                        <div class="mt-6 ss-field">
 
-	                    </h3>
+                            <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
+                                <i data-lucide="scroll-text"></i>
+                                متن پیام
+                            </label>
 
-	                    <p class="mt-4 leading-8 text-white/80">
+                            <textarea
+                                name="message"
+                                rows="7"
+                                class="ss-input resize-none py-2 h-32"
+                                placeholder="پیام خود را وارد کنید">{{ old('message') }}</textarea>
 
-	                        شنبه تا چهارشنبه
+                            @error('message')
+                                <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                            @enderror
 
-	                        ۹ الی ۱۷
+                        </div>
 
-	                    </p>
+                        <!-- Captcha -->
+                        <div class="mt-6 ss-field">
 
-	                </div>
+                            <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
+                                <i data-lucide="shield-check"></i>
+                                کد امنیتی
+                            </label>
 
-	            </aside>
+                            <div class="flex flex-wrap items-center gap-4">
 
-	            <!-- ========================= -->
-	            <!-- Contact Form -->
-	            <!-- ========================= -->
+                                <div class="flex items-center gap-2">
 
-	            <div class="lg:col-span-8">
+                                    <img
+                                        id="contactCaptchaImage"
+                                        src="{{ route('contact.captcha') }}"
+                                        alt="کد امنیتی"
+                                        class="rounded-xl border border-slate-200"
+                                        width="160"
+                                        height="55">
 
-	                <div class="rounded-[36px] bg-white border border-slate-200 shadow-xl p-8 lg:p-10">
+                                    <button
+                                        type="button"
+                                        onclick="refreshContactCaptcha()"
+                                        class="w-11 h-11 flex items-center justify-center rounded-xl bg-[#0f4c3a]/10 text-[#0f4c3a] hover:bg-[#0f4c3a] hover:text-white transition"
+                                        title="تغییر کد امنیتی">
 
-	                    @if(session('success'))
+                                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
 
-	                        <div class="mb-6 rounded-2xl bg-green-100 text-green-700 px-5 py-4">
+                                    </button>
 
-	                            {{ session('success') }}
+                                </div>
 
-	                        </div>
+                                <div class="flex-1 min-w-[180px]">
 
-	                    @endif
+                                    <input
+                                        type="text"
+                                        name="captcha"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                        maxlength="5"
+                                        class="ss-input"
+                                        placeholder="کد تصویر را وارد کنید">
 
-	                    <form action="{{ route('contact.store') }}" method="POST">
+                                    @error('captcha')
+                                        <p class="text-red-500 text-sm mt-2">
+                                            {{ $message }}
+                                        </p>
+                                    @enderror
 
-	                        @csrf
+                                </div>
 
-	                        <div class="grid md:grid-cols-2 gap-6">
+                            </div>
 
-	                            <!-- Name -->
+                            <p class="text-sm text-slate-400 mt-3">
+                                لطفاً عدد نمایش داده شده در تصویر را وارد کنید.
+                            </p>
 
-	                            <div class="ss-field">
+                        </div>
 
-	                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
+                        <!-- Button -->
+                        <button
+                            type="submit"
+                            class="mt-8 px-10 py-4 rounded-2xl bg-[#0f4c3a] hover:bg-[#14614b] text-white font-bold transition sharif-bold">
 
-	                                    <i data-lucide="user"></i>
+                            ارسال پیام
 
-	                                    نام و نام خانوادگی
+                        </button>
 
-	                                </label>
+                    </form>
 
-	                                <input
-	                                    type="text"
-	                                    name="name"
-	                                    value="{{ old('name') }}"
-	                                    class="ss-input"
-	                                    placeholder="نام خود را وارد کنید">
+                </div>
 
-	                                @error('name')
-	                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
-	                                @enderror
+            </div>
 
-	                            </div>
+        </div>
 
-	                            <!-- Mobile -->
+    </div>
 
-	                            <div class="ss-field">
-
-	                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
-
-	                                    <i data-lucide="smartphone"></i>
-
-	                                    شماره موبایل
-
-	                                </label>
-
-	                                <input
-	                                    type="text"
-	                                    name="phone"
-	                                    value="{{ old('phone') }}"
-	                                    class="ss-input"
-	                                    placeholder="شماره تماس خود را وارد کنید">
-
-	                                @error('phone')
-	                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
-	                                @enderror
-
-	                            </div>
-
-	                            <!-- Email -->
-
-	                            <div class="ss-field">
-
-	                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
-
-	                                    <i data-lucide="at-sign"></i>
-
-	                                    ایمیل
-
-	                                </label>
-
-	                                <input
-	                                    type="email"
-	                                    name="email"
-	                                    value="{{ old('email') }}"
-	                                    class="ss-input"
-	                                    placeholder="ایمیل خود را وارد کنید">
-
-	                                @error('email')
-	                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
-	                                @enderror
-
-	                            </div>
-
-	                            <!-- Subject -->
-
-	                            <div class="ss-field">
-
-	                                <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
-
-	                                    <i data-lucide="file-type"></i>
-
-	                                    موضوع
-
-	                                </label>
-
-	                                <input
-	                                    type="text"
-	                                    name="subject"
-	                                    value="{{ old('subject') }}"
-	                                    class="ss-input"
-	                                    placeholder="موضوع پیام را وارد کنید">
-
-	                                @error('subject')
-	                                    <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
-	                                @enderror
-
-	                            </div>
-
-	                        </div>
-
-	                        <!-- Message -->
-
-	                        <div class="mt-6 ss-field">
-
-	                            <label class="flex items-center mb-3 font-semibold text-slate-700 ss-label">
-
-	                                <i data-lucide="scroll-text"></i>
-
-	                                متن پیام
-
-	                            </label>
-
-	                            <textarea
-	                                name="message"
-	                                rows="7"
-	                                class="ss-input resize-none py-2 h-32"
-	                                placeholder="پیام خود را وارد کنید">{{ old('message') }}</textarea>
-
-	                            @error('message')
-	                                <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
-	                            @enderror
-
-	                        </div>
-
-	                        <!-- Button -->
-
-	                        <button
-	                            type="submit"
-	                            class="mt-8 px-10 py-4 rounded-2xl bg-[#0f4c3a] hover:bg-[#14614b] text-white font-bold transition sharif-bold">
-
-	                            ارسال پیام
-
-	                        </button>
-
-	                    </form>
-
-	                </div>
-
-	            </div>
-
-	        </div>
-
-	    </div>
-
-	</section>
+</section>
 <!-- ./Contact -->
+
+<script>
+    function refreshContactCaptcha() {
+        const captchaImage = document.getElementById('contactCaptchaImage');
+
+        captchaImage.src = "{{ route('contact.captcha') }}?t=" + Date.now();
+    }
+</script>

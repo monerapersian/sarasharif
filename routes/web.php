@@ -69,6 +69,9 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])
 Route::get('/contact', [ContactController::class, 'index'])
     ->name('contact');
 
+Route::get('/contact/captcha', [ContactController::class, 'captcha'])
+    ->name('contact.captcha');
+
 Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
 
